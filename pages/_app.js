@@ -1,6 +1,7 @@
-import React from "react";
-import App from "next/app";
-import theme from "../components/theme";
+import React from 'react';
+import App from 'next/app';
+import 'emoji-mart/css/emoji-mart.css';
+import theme from '../components/theme';
 
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
@@ -33,8 +34,8 @@ class MyApp extends App {
             padding: 0;
             height: 100%;
             width: 100%;
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-              Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue",
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+              Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue',
               sans-serif;
             font-display: swap;
             color: ${theme.colors.copy};

@@ -1,28 +1,29 @@
 {
-    "name": "emoji-to-image",
-    "version": "0.1.0",
-    "private": true,
-    "scripts": {
-        "dev": "node server.js",
-        "build": "next build",
-        "start": "NODE_ENV=production node server.js"
-    },
-    "dependencies": {
-        "@zeit/next-css": "^1.0.1",
-        "emoji-mart": "^2.11.1",
-        "express": "^4.17.1",
-        "next": "9.3.2",
-        "node-emoji": "^1.10.0",
-        "react": "16.9.0",
-        "react-dom": "16.9.0"
-    },
-    "prettier": {
-        "trailingComma": "es5",
-        "tabWidth": 2,
-        "semi": true,
-        "singleQuote": true
-    },
-    "devDependencies": {
-        "react-spring": "^8.0.27"
-    }
+  "name": "emoji-to-image",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "build": "next build",
+    "start": "NODE_ENV=production node server.js"
+  },
+  "dependencies": {
+    "emoji-mart": "^2.11.1",
+    "express": "^4.21.2",
+    "framer-motion": "^11",
+    "next": "^15.4.6",
+    "node-emoji": "^2.1.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "prettier": {
+    "trailingComma": "es5",
+    "tabWidth": 2,
+    "semi": true,
+    "singleQuote": true
+  },
+  "devDependencies": {
+    "react-spring": "^8.0.27"
+  },
+  "packageManager": "yarn@4.8.1+sha512.bc946f2a022d7a1a38adfc15b36a66a3807a67629789496c3714dd1703d2e6c6b1c69ff9ec3b43141ac7a1dd853b7685638eb0074300386a59c18df351ef8ff6"
 }

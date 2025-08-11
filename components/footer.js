@@ -4,8 +4,8 @@ import theme from './theme';
 export default () => (
   <footer className="footer">
     <p>
-      Built with{' '}
-      <img src="/static/sparkling_heart.png" width="16px" height="16px" /> by
+      Built with <img src="/sparkling_heart.png" width="16px" height="16px" />{' '}
+      by
       <a href="https://aranja.com" target="_blank" rel="noopener noreferrer">
         aranja
       </a>

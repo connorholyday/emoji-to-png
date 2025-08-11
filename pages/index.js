@@ -1,7 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
-import 'emoji-mart/css/emoji-mart.css';
 import { Picker } from 'emoji-mart';
-import { animated, useTransition } from 'react-spring';
+import { AnimatePresence, motion } from 'framer-motion';
 import EmojiConverter from '../utils/emoji2';
 import theme from '../components/theme';
 import Layout from '../components/layout';
@@ -23,20 +22,14 @@ const Home = () => {
   const handleSelect = ({ colons, name, id }) => {
     setName(name);
     setId(id);
-    setPath(
-      emojiRef.current
-        .replace_colons(colons)
-        .split('/')
-        .pop()
-    );
+    setPath(emojiRef.current.replace_colons(colons).split('/').pop());
   };
 
-  const mainImage = useTransition(path, null, {
-    initial: { transform: 'rotate(1turn)' },
-    from: { transform: 'rotate(0turn)' },
-    enter: { transform: 'rotate(1turn)' },
-    leave: { opacity: 0 },
-  });
+  // Framer Motion animation variants for the emoji image
+  const imageVariants = {
+    initial: { rotate: 0 },
+    animate: { rotate: 360 },
+  };
 
   return (
     <>
@@ -45,11 +38,10 @@ const Home = () => {
           <main className="main">
             <div className="content">
               <h1 className="logo">
-                {mainImage.map(({ item, key, props }) => (
-                  <animated.img
-                    key={key}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.img
+                    key={path}
                     style={{
-                      ...props,
                       verticalAlign: 'middle',
                       height: 'auto',
                       maxWidth: '100%',
@@ -59,15 +51,19 @@ const Home = () => {
                       bottom: 0,
                       left: 0,
                     }}
-                    src={`/static/emoji-data/img-${sets[set]}/${path}`}
+                    src={`/emoji-data/img-${sets[set]}/${path}`}
                     alt={name}
+                    variants={imageVariants}
+                    initial="initial"
+                    animate="animate"
+                    transition={{ duration: 0.6, ease: 'easeInOut' }}
                   />
-                ))}
+                </AnimatePresence>
               </h1>
               <div>
                 <a
                   className="button download"
-                  href={`/static/emoji-data/img-${sets[set]}/${path}`}
+                  href={`/emoji-data/img-${sets[set]}/${path}`}
                   download={`${id}.png`}
                 >
                   Download {id}.png
@@ -90,7 +86,7 @@ const Home = () => {
                 Choose an emoji and then download it as an&nbsp;image
               </p>
               <div className="buttons buttons-lg">
-                {Object.keys(sets).map(key => (
+                {Object.keys(sets).map((key) => (
                   <button
                     key={key}
                     role="button"
@@ -113,7 +109,7 @@ const Home = () => {
               />
             </div>
             <div className="buttons buttons-sm">
-              {Object.keys(sets).map(key => (
+              {Object.keys(sets).map((key) => (
                 <button
                   key={key}
                   role="button"
